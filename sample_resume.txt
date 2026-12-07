@@ -1,0 +1,17 @@
+Sample Resume
+
+Profile
+Entry-level computer science graduate interested in Python development and machine learning.
+
+Skills
+Python, SQL, Pandas, NumPy, scikit-learn, OpenCV, Machine Learning, Data Analysis, Git, GitHub, HTML, CSS.
+
+Projects
+1. Student Performance Analysis using Python and Pandas.
+2. Image Classification prototype using OpenCV and machine learning.
+
+Education
+Bachelor of Engineering in Artificial Intelligence and Machine Learning.
+
+Strengths
+Problem solving, communication, teamwork and willingness to learn.

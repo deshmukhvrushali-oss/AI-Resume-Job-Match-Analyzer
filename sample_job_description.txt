@@ -1,0 +1,6 @@
+Job Title: Junior Python and Machine Learning Intern
+
+We are looking for a motivated candidate with Python programming, SQL, data analysis,
+Pandas, NumPy and machine learning fundamentals. Familiarity with scikit-learn,
+OpenCV, Git and GitHub is preferred. The candidate should have problem-solving,
+communication and teamwork skills. Knowledge of deep learning and NLP is an advantage.
