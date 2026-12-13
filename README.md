@@ -1,57 +1,72 @@
 # AI Resume & Job Match Analyzer
 
-A beginner-to-intermediate NLP portfolio project. It compares a resume with a job description and shows:
-- A text similarity score using **TF-IDF + cosine similarity**
-- Skills detected in the resume
-- Skills found in both the resume and job description
-- Job-description skills not detected in the resume
-- A downloadable plain-text analysis report
-
-## Why this project?
-It demonstrates practical Python, NLP preprocessing, feature extraction, similarity measurement, file handling, and a Streamlit interface. It is suitable as a portfolio project for Python, data science, and entry-level AI/ML opportunities.
+A Python + NLP portfolio project that compares a candidate's resume with a job description and highlights relevant skills and potential skill gaps.
 
 ## Features
-- Upload PDF, DOCX, or TXT resumes
-- Paste any job description
-- Local processing; no external AI API or API key required
-- Skill comparison and report download
-- Clear limitations displayed in the app
 
-## Setup (Windows)
-1. Install Python 3.10 or newer.
-2. Extract this project ZIP.
-3. Open the project folder in VS Code.
-4. Open Terminal and run:
+- Upload resumes in **PDF, DOCX, or TXT** format.
+- Paste a job description for comparison.
+- Calculate a text similarity score using **TF-IDF and cosine similarity**.
+- Extract skills using a transparent, editable skill dictionary.
+- Show matched skills and skills not detected in the resume.
+- Download a plain-text analysis report.
+- Process documents locally in the Streamlit app; no external AI API key is required.
+
+## Tech Stack
+
+- Python 3.10+
+- Streamlit
+- scikit-learn
+- TF-IDF, cosine similarity
+- pdfplumber
+- docx2txt
+
+## Run Locally
+
+### 1. Clone the repository
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+git clone https://github.com/deshmukhvrushali-oss/AI-Resume-Job-Match-Analyzer.git
+cd AI-Resume-Job-Match-Analyzer
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows (PowerShell):**
+```powershell
+py -m venv .venv
+.venv\\Scripts\\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies and start the app
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app will open in your browser, usually at `http://localhost:8501`.
+Open the local URL printed in the terminal (usually `http://localhost:8501`).
 
-## Setup (macOS / Linux)
+## How It Works
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+1. The app extracts text from the uploaded resume.
+2. It normalizes the resume and job-description text.
+3. TF-IDF converts the text into weighted numerical features.
+4. Cosine similarity estimates textual overlap between the two documents.
+5. A rule-based skill dictionary identifies listed skills in each document.
+6. The app displays the similarity score, matched skills, potential gaps, and a downloadable report.
 
-## How it works
-1. Text is extracted from the uploaded resume.
-2. Both resume and job description are cleaned and normalized.
-3. `TfidfVectorizer` converts the text into numerical TF-IDF vectors.
-4. Cosine similarity estimates how similar the two text documents are.
-5. A transparent skill dictionary finds overlapping and missing listed skills.
-
-## Project structure
+## Project Structure
 
 ```text
-AI_Resume_Job_Match_Analyzer/
+AI-Resume-Job-Match-Analyzer/
 ├── app.py
 ├── requirements.txt
 ├── README.md
@@ -61,19 +76,24 @@ AI_Resume_Job_Match_Analyzer/
     └── sample_job_description.txt
 ```
 
-## Limitations and responsible use
-- The similarity score is **not** a hiring probability or an objective measure of candidate quality.
-- Skill extraction is dictionary-based. It can miss synonyms, spelling variations, context, and skills not listed in the vocabulary.
-- A scanned/image-only PDF may not contain extractable text. Use a text-based PDF, DOCX, or TXT file.
-- Do not upload another person's private resume without their permission.
-- Never add fabricated skills or experience to a resume just to increase the score.
+## Important Limitations
 
-## Future improvements
-- Add synonym-aware skill mapping.
+- The similarity score measures **text similarity**, not a candidate's quality or probability of getting hired.
+- Skill extraction is dictionary-based and may miss synonyms, context, and skills not included in the vocabulary.
+- Scanned/image-only PDFs may not yield extractable text.
+- The tool is an assistive project, not an automated hiring decision system.
+- Do not upload another person's private resume without their permission.
+
+## Possible Improvements
+
+- Add synonym-aware skill matching.
 - Add OCR support for scanned resumes.
-- Add resume section detection (education, experience, projects).
-- Add a visual skill-gap chart and export to PDF.
-- Add unit tests and a larger skill taxonomy.
+- Detect resume sections such as education, experience, and projects.
+- Add visual skill-gap charts and PDF report export.
+- Expand automated tests and the skill vocabulary.
 
 ## Author
-Add your name, GitHub username, and project date here before publishing.
+
+**Vrushali Tushar Deshmukh**  
+BE — Artificial Intelligence & Machine Learning  
+GitHub: [@deshmukhvrushali-oss](https://github.com/deshmukhvrushali-oss)
